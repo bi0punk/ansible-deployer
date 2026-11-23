@@ -1,4 +1,4 @@
-# Deployer
+# ansible-deployer
 
 Sistema de despliegue automatizado con Ansible. Soporta aplicaciones Python, shell scripts, Docker Compose y repositorios Git en servidores remotos, con health checks post-deploy y gestión vía systemd.
 
@@ -24,7 +24,7 @@ Sistema de despliegue automatizado con Ansible. Soporta aplicaciones Python, she
 - Health checks post-deploy.
 - Soporte multi-entorno (dev, staging, prod).
 - Ejecución remota con systemd para persistencia.
-- Rollback y cleanup.
+- Cleanup de recursos Docker y backup opcional del directorio de despliegue.
 
 ## Arquitectura
 
@@ -87,8 +87,8 @@ ansible-deployer/
 Requisitos: Ansible 2.9+ en el nodo de control, Python 3.8+ y acceso SSH a los servidores remotos (Docker/Docker Compose en los nodos gestionados para el deploy de contenedores).
 
 ```bash
-git clone https://github.com/bi0punk/deployer.git
-cd deployer/ansible-deployer
+git clone https://github.com/bi0punk/ansible-deployer.git
+cd ansible-deployer
 ansible-galaxy collection install -r collections/requirements.yml
 ```
 
@@ -166,7 +166,7 @@ Variables globales en `group_vars/all.yml`:
 | `docker_pull_always` | `true` | Pull antes de levantar |
 | `docker_force_recreate` | `false` | Recrear contenedores aunque no cambien |
 | `docker_remove_orphans` | `true` | Eliminar contenedores huérfanos |
-| `backup_before_deploy` | `false` | Backup de volúmenes antes de desplegar |
+| `backup_before_deploy` | `false` | Backup en `tar.gz` del directorio del proyecto antes de desplegar |
 | `deploy_health_check_delay` | `10` | Segundos de espera antes de verificar salud |
 | `docker_compose_bin` | `docker compose` | Comando de Docker Compose (plugin v2) |
 | `deploy_env` | `production` | Entorno de despliegue |
